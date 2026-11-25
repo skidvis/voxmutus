@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "VoxMutus",
+  "version": "1.0",
+  "description": "Removes the vocals from whatever a tab is playing, using Demucs running locally",
+  "permissions": ["tabCapture", "offscreen", "scripting", "activeTab"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "VoxMutus: toggle vocal removal on this tab" }
+}

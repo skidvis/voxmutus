@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+
+# Chrome "Pack extension" output; the .pem is the private signing key
+*.pem
+*.crx
+
+.DS_Store
+Thumbs.db
