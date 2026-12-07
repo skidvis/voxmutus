@@ -18,6 +18,8 @@ window.__svDelay ??= (() => {
     const grab = async () => {
       if (!on) return;
       const w = Math.min(v.videoWidth, 1280);
+      // prune here too: rAF (draw) stops in background tabs, and frames would pile up without limit
+      while (frames.length > 1 && frames[1].t <= performance.now() - delay * 1000) frames.shift().img.close();
       if (w) frames.push({ t: performance.now(), img: await createImageBitmap(v, { resizeWidth: w, resizeHeight: Math.round(v.videoHeight * w / v.videoWidth) }) });
       v.requestVideoFrameCallback(grab);
     };

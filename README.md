@@ -28,7 +28,7 @@ tab audio ──► extension ──1 s chunks──► local server (Demucs on 
 
 Download or clone this folder, then:
 
-- **Windows:** double-click `run.bat`.
+- **Windows:** double-click `run.bat`, or run `./run.sh` in Git Bash.
 - **macOS / Linux:** in a terminal, run `./run.sh` from this folder.
 
 The first run creates a Python environment in `server/.venv` and installs everything it needs (around 2.5 GB, a few minutes). Later runs start in under a minute. It is ready when it prints:

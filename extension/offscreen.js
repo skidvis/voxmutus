@@ -30,7 +30,11 @@ async function start(streamId) {
   const tap = ctx.createScriptProcessor(4096, 2, 2);
   tap.onaudioprocess = (e) => {
     t0 ??= e.playbackTime;
-    L = cat(L, e.inputBuffer.getChannelData(0));
+    // A busy thread (GC) makes Chrome drop whole input buffers. Pad the hole with silence so the
+    // sample count stays on the clock; otherwise every drop eats into DELAY until all chunks are LATE.
+    const gap = Math.round((e.playbackTime - t0) * sr) - (base + L.length);
+    if (gap > 0) { L = cat(L, new Float32Array(gap)); R = cat(R, new Float32Array(gap)); }
+    L = cat(L,e.inputBuffer.getChannelData(0));
     R = cat(R, e.inputBuffer.getChannelData(e.inputBuffer.numberOfChannels > 1 ? 1 : 0));
     while (base + L.length >= next + (CHUNK + POST) * sr) {
       const from = Math.max(base, next - PRE * sr), to = next + (CHUNK + POST) * sr;
